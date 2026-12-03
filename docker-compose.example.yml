@@ -1,0 +1,12 @@
+services:
+  gokdeniz-books:
+    build: .
+    container_name: gokdeniz-books
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DATA_DIR=/data
+      - TZ=UTC
+    volumes:
+      - ./data:/data
